@@ -1,0 +1,80 @@
+def rob(nums):
+    if len(nums) == 1:
+        return nums[0]
+
+    def helper(arr):
+        prev = curr = 0
+        for n in arr:
+            prev, curr = curr, max(curr, prev + n)
+        return curr
+
+    return max(helper(nums[:-1]), helper(nums[1:]))
+
+houses = [2,3,2]
+print(rob(houses))
+
+
+def findSubstring(s, sub):
+    return s.find(sub)
+
+s = "hello"
+sub = "ll"
+
+print(findSubstring(s, sub))
+
+
+from collections import Counter
+
+def fourSumCount(A, B, C, D):
+    count = Counter()
+
+    for a in A:
+        for b in B:
+            count[a+b] += 1
+
+    ans = 0
+    for c in C:
+        for d in D:
+            ans += count[-(c+d)]
+
+    return ans
+
+A = [1,2]
+B = [-2,-1]
+C = [-1,2]
+D = [0,2]
+
+print(fourSumCount(A,B,C,D))
+
+
+def dijkstra(graph, start):
+    n = len(graph)
+    dist = [999]*n
+    visited = [False]*n
+
+    dist[start] = 0
+
+    for _ in range(n):
+        u = -1
+
+        for i in range(n):
+            if not visited[i] and (u == -1 or dist[i] < dist[u]):
+                u = i
+
+        visited[u] = True
+
+        for v in range(n):
+            if graph[u][v] and not visited[v]:
+                dist[v] = min(dist[v], dist[u] + graph[u][v])
+
+    return dist
+
+
+graph = [
+    [0,4,0,7],
+    [4,0,2,0],
+    [0,2,0,3],
+    [7,0,3,0]
+]
+
+print(dijkstra(graph,0))
